@@ -1,4 +1,3 @@
-Welcome to the swanaws.github.io wiki!
 Judging photographic images
 
 000 - the Just giving page should be polled and any new gifts should be added to the table of entrants. Data required email address, screen name, donation amount, number of eligible submissions (divide donation by the minimum expected for the event and round answer to the nearest while integer), images submitted, event number, event name, image received date, competition close date,
