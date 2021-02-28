@@ -1,31 +1,30 @@
 Judging photographic images
 
-000 - the Just giving page should be polled and any new gifts should be added to the table of entrants. Data required email address, screen name, donation amount, number of eligible submissions (divide donation by the minimum expected for the event and round answer to the nearest while integer), images submitted, event number, event name, image received date, competition close date,
+The Just giving page should be polled and any new gifts should be added to the table of entrants. Data required email address, screen name, donation amount, number of eligible submissions (divide donation by the minimum expected for the event and round answer to the nearest while integer), images submitted, event number, event name, image received date, competition close date,
 
-002 - event information required: event number (auto generated based on yymmdd-999 with leading zeroes), event name (must be unique), event rules, event maximum width, event maximum height / depth, event maximum submissions (default 1), event entrance fee per image (money 2 decimal places), event prizes (colon separated parsible list "prize name"/"prize value":etc.), event donation page URL, external judges email addresses ( list separated by semicolon)
+Event information required: event number (auto generated based on yymmdd-999 with leading zeroes), event name (must be unique), event rules, event maximum width, event maximum height / depth, event maximum submissions (default 1), event entrance fee per image (money 2 decimal places), event prizes (colon separated parsible list "prize name"/"prize value":etc.), event donation page URL, external judges email addresses ( list separated by semicolon)
 
-004 - image information: image number(auto generated 6 digits with leading zeroes), owner email address, event number, original submitted size (h x w in pixels), event resized to (h x w in pixels or none if no change), event selection scores (number of times given a 1:count/2:count/3:count/4:count/5:count),event best image choice (count times selected as favourite image), event selected for external judging, event external placing, external best image placing
+Image information: image number(auto generated 6 digits with leading zeroes), owner email address, event number, original submitted size (h x w in pixels), event resized to (h x w in pixels or none if no change), event selection scores (number of times given a 1:count/2:count/3:count/4:count/5:count),event best image choice (count times selected as favourite image), event selected for external judging, event external placing, external best image placing
+Email sent to people who make a donation, greater than a parameter value giving them a URL that will allow them to upload a photo.
 
-010 - email sent to people who make a donation, greater than a parameter value giving them a URL that will allow them to upload a photo.
+If there are already images stored for that email address the donation amount should be checked (divide donation by the minimum expected for the event and round answer to the nearest while integer) if they new image when added would not exceed the number of the donation check. It can be added as a new image. If it would exceed the number of the donation check then the existing images should be presented as thumbnails and the submitter asked to select the one they wish to replace, the new image should be substituted for the existing one after the sizing checks are carried out.
 
-012 - if there are already images stored for that email address the donation amount should be checked (divide donation by the minimum expected for the event and round answer to the nearest while integer) if they new image when added would not exceed the number of the donation check. It can be added as a new image. If it would exceed the number of the donation check then the existing images should be presented as thumbnails and the submitter asked to select the one they wish to replace, the new image should be substituted for the existing one after the sizing checks are carried out.
+Meta data of the uploaded photo should be checked for size for maximum dimensions.  Parameters to hold the event size maximum width and maximum height.
 
-020 - the meta data of the uploaded photo should be checked for size for maximum dimensions.  Parameters to hold the event size maximum width and maximum height.
+Uploaded image meta data should be checked and a determination made as to whether the width or height is the longest. 
 
-030 - the uploaded image meta data should be checked and a determination made as to whether the width or height is the longest. 
-
-040 - the longest side should be compared to the event maximum for the same i.e. image width to event max width or image height to maximum event height. 
+The longest side should be compared to the event maximum for the same i.e. image width to event max width or image height to maximum event height. 
        If the image size is greater than it should be resized using a resize similar to fast tone resize and the resulting image displayed back to the submitter asking if they are happy with the resulting image or if they wish to cancel and re-submit after re-sizing the image themselves to fall within the events expected size.
-        if the image size is smaller then, the submitter should be asked if they wish it to be re-sized based on the longest edge to the expected event size if they say yes it should be re-sized based on the longest edge. If they say no and both image dimensions are within the event maximum, then it should be saved as it stands.
+        If the image size is smaller then, the submitter should be asked if they wish it to be re-sized based on the longest edge to the expected event size if they say yes it should be re-sized based on the longest edge. If they say no and both image dimensions are within the event maximum, then it should be saved as it stands.
 
-050 - the final image should be stored in a AWS S3 bucket
-060 – the main present page will be a landscape formatted html page with dimensions of 1920 x 1080 with the image display area centred width and biased towards the top of the screen to leave space for the voting buttons at bottom. 
+Final image should be stored in a cloud storage system
+Main presenting page will be a landscape formatted html page with dimensions of 1920 x 1080 with the image display area centred width and biased towards the top of the screen to leave space for the voting buttons at bottom. 
 
-062 - the images should be available for display using albums to hold event entrants and a carousel to display them.
+Images should be available for display using albums to hold event entrants and a carousel to display them.
 
-070 - several viewing options will be required:
+Several viewing options will be required:
 
-	The following control needs to be applied to all images to protect the owners’ copyright.
+The following control needs to be applied to all images to protect the owners’ copyright.
  
 If an attempt is made to take a screen shot or to download the image by right clicking or by highlighting any part of the image area with a screenshot drag box the image should have the copyright © page made visible. The copyright page should be loaded to the layer above the image with the property set to invisible at 
 Loading. This applies to all options for image display.
